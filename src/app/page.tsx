@@ -169,37 +169,6 @@ export default function ORSchedulePage() {
           </div>
         </div>
 
-        {/* ── Schedule Conflicts ────────────────────────── */}
-        {conflicts.length > 0 && (
-          <div className="card p-5 mb-7 border-l-4 border-amber-500 animate-fade-in">
-            <div className="flex items-center gap-2 mb-3">
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
-              <h3 className="font-display font-bold text-gray-900">Schedule Conflicts</h3>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ml-1 ${
-                conflicts.some(c => c.severity === "critical")
-                  ? "bg-red-600 text-white"
-                  : "bg-amber-500 text-white"
-              }`}>
-                {conflicts.length} detected
-              </span>
-            </div>
-            <div className="space-y-2">
-              {conflicts.map(conflict => (
-                <div key={conflict.id} className="flex items-start gap-2.5">
-                  <div className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 ${
-                    conflict.severity === "critical" ? "bg-red-500" : "bg-amber-500"
-                  }`} />
-                  <span className={`text-sm ${
-                    conflict.severity === "critical" ? "text-red-700 font-medium" : "text-amber-700"
-                  }`}>
-                    {conflict.message}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* ── OR Day Timeline ────────────────────────────── */}
         {cases.length > 0 && (
           <div className="card p-5 mb-7">
@@ -356,6 +325,37 @@ export default function ORSchedulePage() {
             </table>
           </div>
         </div>
+
+        {/* ── Schedule Conflicts ────────────────────────── */}
+        {conflicts.length > 0 && (
+          <div className="card p-5 mt-7 border-l-4 border-amber-500 animate-fade-in">
+            <div className="flex items-center gap-2 mb-3">
+              <AlertTriangle className="w-4 h-4 text-amber-600" />
+              <h3 className="font-display font-bold text-gray-900">Schedule Conflicts</h3>
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ml-1 ${
+                conflicts.some(c => c.severity === "critical")
+                  ? "bg-red-600 text-white"
+                  : "bg-amber-500 text-white"
+              }`}>
+                {conflicts.length} detected
+              </span>
+            </div>
+            <div className="space-y-2">
+              {conflicts.map(conflict => (
+                <div key={conflict.id} className="flex items-start gap-2.5">
+                  <div className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 ${
+                    conflict.severity === "critical" ? "bg-red-500" : "bg-amber-500"
+                  }`} />
+                  <span className={`text-sm ${
+                    conflict.severity === "critical" ? "text-red-700 font-medium" : "text-amber-700"
+                  }`}>
+                    {conflict.message}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
