@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-width: 240px;
+  --beacon-amber: #d97706;
+  --beacon-glow: rgba(217, 119, 6, 0.35);
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+  body {
+    @apply bg-surface-50 text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* ─── Sidebar ─────────────────────────────────────────── */
+  .sidebar {
+    background: linear-gradient(180deg, #0c0b14 0%, #1a1830 55%, #0c0b14 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+  .nav-item-active {
+    @apply bg-beacon-600 text-white;
+    box-shadow: 0 2px 12px rgba(217, 119, 6, 0.4);
+  }
+  .nav-item-inactive {
+    @apply text-gray-400 hover:text-white hover:bg-white/10;
+  }
+
+  /* ─── Sticky page top bars ────────────────────────────── */
+  .topbar {
+    @apply sticky top-0 z-30 border-b border-surface-200;
+    background: rgba(250, 246, 237, 0.95);
+    backdrop-filter: blur(12px);
+  }
+
+  /* ─── Cards ───────────────────────────────────────────── */
+  .card {
+    background: #fffdf8;
+    @apply rounded-2xl border border-surface-200 shadow-card;
+  }
+  .card-hover {
+    @apply hover:shadow-card-hover hover:border-surface-300 transition-all duration-200;
+  }
+
+  /* ─── Sticker-style status badges ────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold;
+  }
+  .badge-ready   { @apply bg-emerald-600 text-white; }
+  .badge-risk    { @apply bg-amber-600 text-white; }
+  .badge-blocked { @apply bg-red-600 text-white; }
+
+  /* ─── Priority pills ──────────────────────────────────── */
+  .priority-critical { @apply bg-red-100 text-red-700 text-xs font-bold px-2 py-0.5 rounded-full; }
+  .priority-high     { @apply bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full; }
+  .priority-medium   { @apply bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full; }
+
+  /* ─── Agent badge colors ──────────────────────────────── */
+  .agent-schedule  { @apply bg-blue-100 text-blue-800; }
+  .agent-readiness { @apply bg-purple-100 text-purple-800; }
+  .agent-coord     { @apply bg-orange-100 text-orange-800; }
+  .agent-briefing  { @apply bg-teal-100 text-teal-800; }
+
+  /* ─── Section header ──────────────────────────────────── */
+  .section-header {
+    @apply text-xs font-semibold uppercase tracking-widest text-gray-500 mb-3;
+  }
+
+  /* ─── Data table ──────────────────────────────────────── */
+  .data-table { @apply w-full border-collapse; }
+  .data-table th {
+    @apply text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-surface-100 border-b border-surface-200;
+  }
+  .data-table td {
+    @apply px-4 py-4 border-b border-surface-100 text-sm;
+  }
+  .data-table tr:hover td { @apply bg-surface-50/60; }
+  .data-table tr:last-child td { @apply border-b-0; }
+
+  /* ─── Progress bar ────────────────────────────────────── */
+  .progress-bar  { @apply h-1.5 rounded-full bg-surface-200 overflow-hidden; }
+  .progress-fill { @apply h-full rounded-full transition-all duration-1000 ease-out; }
+
+  /* ─── Buttons ─────────────────────────────────────────── */
+  .btn-beacon {
+    @apply flex items-center gap-2 px-5 py-2.5 bg-beacon-600 text-white rounded-xl font-semibold text-sm
+           hover:bg-beacon-700 active:scale-[0.98] transition-all duration-150
+           disabled:opacity-60 disabled:cursor-not-allowed;
+    box-shadow: 0 2px 12px rgba(217, 119, 6, 0.35);
+  }
+  .btn-secondary {
+    @apply flex items-center gap-2 px-4 py-2.5 bg-beacon-ivory text-gray-700 rounded-xl font-medium text-sm
+           border border-surface-200 hover:bg-surface-100 hover:border-surface-300
+           active:scale-[0.98] transition-all duration-150;
+  }
+
+  /* ─── Live dot ────────────────────────────────────────── */
+  .live-dot      { @apply relative flex h-2 w-2; }
+  .live-dot-ping { @apply animate-ping absolute inline-flex h-full w-full rounded-full opacity-75; }
+
+  /* ─── OR Timeline bar ─────────────────────────────────── */
+  .timeline-bar {
+    @apply absolute top-0 h-full rounded flex items-center px-1.5 overflow-hidden text-white text-xs font-semibold;
+    min-width: 4px;
+  }
+
+  /* ─── Metric card ─────────────────────────────────────── */
+  .metric-card  { @apply card p-6 flex flex-col gap-2; }
+  .metric-value { @apply font-display font-bold tracking-tight; }
+  .metric-label { @apply text-sm text-gray-500 font-medium; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar  { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-thin::-webkit-scrollbar        { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track  { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb  { background: #cdbfa4; border-radius: 2px; }
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.10s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.20s; }
+}
+
+/* ─── Status bar gradients (timeline) ──────────────────── */
+.status-bar-ready   { background: linear-gradient(90deg, #059669, #34d399); }
+.status-bar-risk    { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.status-bar-blocked { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+/* ─── Agent card running state ──────────────────────────── */
+.agent-card-active {
+  border-color: #d97706;
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.3), 0 4px 12px rgba(217, 119, 6, 0.15);
+}
+
+/* ─── Readiness risk bar ────────────────────────────────── */
+.risk-bar-track { background: linear-gradient(90deg, #059669 0%, #d97706 50%, #dc2626 100%); }
